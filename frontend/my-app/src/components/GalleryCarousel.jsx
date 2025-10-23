@@ -50,18 +50,22 @@ export default function GalleryCarousel() {
     pauseOnHover: true,
     arrows: false,
     accessibility: false,
+    responsive: [
+      { breakpoint: 1024, settings: { slidesToShow: 2, slidesToScroll: 2, rows: 2 } },
+      { breakpoint: 640, settings: { slidesToShow: 1, slidesToScroll: 1, rows: 1 } },
+    ],
   };
 
   return (
     <div
-      className="w-full h-auto flex justify-center py-10 px-5"
+      className="w-full h-auto flex justify-center py-8 sm:py-10 px-4 sm:px-6"
       style={{ cursor: "grab" }}
       onMouseDown={(e) => (e.currentTarget.style.cursor = "grabbing")}
       onMouseUp={(e) => (e.currentTarget.style.cursor = "grab")}
       onMouseLeave={(e) => (e.currentTarget.style.cursor = "grab")}
     >
       {/* Bigger container */}
-      <div className="w-full max-w-[1200px]">
+      <div className="w-full max-w-[1200px] mx-auto">
         <Slider ref={sliderRef} {...settings}>
           {galleryImages.map((src, i) => (
             <div key={i} className="flex justify-center items-center p-1">
@@ -69,7 +73,7 @@ export default function GalleryCarousel() {
                 src={src}
                 alt={`Gallery ${i + 1}`}
                 loading="lazy"
-                className="w-full h-[350px] object-cover rounded-xl shadow-sm"
+                className="w-full h-[180px] sm:h-[220px] md:h-[280px] lg:h-[350px] object-cover rounded-xl shadow-sm"
               />
             </div>
           ))}

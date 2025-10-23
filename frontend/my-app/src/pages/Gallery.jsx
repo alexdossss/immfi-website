@@ -13,13 +13,15 @@ export default function Gallery() {
         </AnimatedSection>
 
         <AnimatedSection variant="fadeUp">
-          <p className="lato text-[24px] font-normal pb-5">
+          <p className="lato text-[16px] sm:text-[20px] font-normal pb-4">
             Moments of impact, stories of hope.
           </p>
         </AnimatedSection>
 
         <AnimatedSection variant="zoomIn">
-          <GalleryCarousel />
+          <div className="w-full max-w-[1200px]">
+            <GalleryCarousel />
+          </div>
         </AnimatedSection>
       </div>
 
